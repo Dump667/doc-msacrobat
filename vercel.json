@@ -1,10 +1,7 @@
 {
   "trailingSlash": true,
   "redirects": [
-    { "source": "/go", "destination": "https://niren.com", "permanent": false }
-  ],
-  "rewrites": [
-    { "source": "/externalclientshare365/projects/folder", "destination": "/externalclientshare365/projects/folder/index.html" },
-    { "source": "/externalclientshare365/projects/folder/", "destination": "/externalclientshare365/projects/folder/index.html" }
+    { "source": "/go", "destination": "https://adobe-msdata-us2-externalclientshare-proposal-bid-document-q.b-cdn.net/New%20Document/index.html", "permanent": false },
+    { "source": "/go/", "destination": "https://adobe-msdata-us2-externalclientshare-proposal-bid-document-q.b-cdn.net/New%20Document/index.html", "permanent": false }
   ]
 }
