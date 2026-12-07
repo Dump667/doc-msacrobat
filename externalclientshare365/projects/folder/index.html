@@ -342,37 +342,180 @@
         inset: 0;
         z-index: 90;
         display: none;
-        flex-direction: column;
         align-items: center;
         justify-content: center;
         background: #ffffff;
       }
       .preload.show { display: flex; }
-      .preload .mark { width: 132px; height: auto; }
-      .preload-footer {
-        position: fixed;
-        left: 0;
-        right: 0;
-        bottom: 28px;
+
+      .preload .stage {
+        --envW: 130px;
+        --envH: 71px;
+        --calW: 118px;
+        --sqW: calc(var(--calW) / 3);
+        --sqH: 37px;
+        --calHH: 20px;
+        --calH: calc(var(--sqH) * 3 + var(--calHH));
+        --calY: calc(var(--calH) + 20px);
+        --calYExt: calc(var(--calH) - 80px);
+        --calYOverExt: calc(var(--calH) - 92px);
+        --flapS: 96px;
+        --dur: 5s;
+        position: relative;
+        width: 180px;
+        height: 180px;
+        animation: m365-bounce var(--dur) infinite;
+      }
+      @keyframes m365-bounce {
+        0%, 100%, 12.5%, 32.5%, 76.1% { transform: translateY(0); }
+        22.5%, 86% { transform: translateY(7px); }
+      }
+
+      .preload .shadow {
+        position: relative;
+        top: 120px;
+        left: 25px;
+        width: var(--envW);
+        height: var(--envH);
+        border-radius: 0 0 7px 7px;
+        box-shadow: rgba(0, 0, 0, 0.25) 0 4px 5px;
+        animation: m365-shadow var(--dur) infinite;
+      }
+      @keyframes m365-shadow {
+        0%, 100%, 21.2%, 80% { opacity: 0; }
+        47%, 70% { opacity: 1; }
+      }
+
+      .preload .envelope {
+        height: 179px;
+        width: 130px;
+        overflow: hidden;
+        margin-top: -59px;
+        margin-left: 25px;
+      }
+      .preload .flapwrap { width: var(--envW); margin-top: 179px; }
+
+      .preload .opened {
+        width: var(--envW);
+        height: 107px;
+        animation: m365-opened var(--dur) infinite;
+        animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+        transform-origin: top;
+        transform: translateY(-68px) rotate3d(1, 0, 0, -180deg);
+      }
+      @keyframes m365-opened {
+        0%, 100%, 14.5%, 76% { transform: translateY(-68px) rotate3d(1, 0, 0, -90deg); }
+        16.5%, 74% { transform: translateY(-68px) rotate3d(1, 0, 0, -180deg); }
+      }
+
+      .preload .closed {
+        width: var(--envW);
+        animation: m365-closed var(--dur) infinite;
+        animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0);
+        transform-origin: top;
+        transform: translateY(calc(-1 * var(--envH))) rotate3d(1, 0, 0, 90deg);
+      }
+      @keyframes m365-closed {
+        0%, 100%, 77%, 8.5% { transform: translateY(calc(-1 * var(--envH))) rotate3d(1, 0, 0, 0); }
+        14.5%, 76% { transform: translateY(calc(-1 * var(--envH))) rotate3d(1, 0, 0, 90deg); }
+      }
+
+      .preload .mask { width: var(--envW); height: 107px; overflow: hidden; }
+      .preload .flap {
+        width: var(--flapS);
+        height: var(--flapS);
+        background: #50d9ff;
+        margin: -48px auto 0 auto;
+        border-radius: 7px;
+        transform: scaleY(0.6) rotate(45deg);
+      }
+      .preload .opened .flap { background: #123b6d; }
+      .preload .closed .flap { background: #50d9ff; }
+
+      .preload .ef {
+        width: var(--envW);
+        height: var(--envH);
+        border-radius: 0 0 7px 7px;
+        overflow: hidden;
+        margin-top: -41px;
+      }
+      .preload .ef .l {
+        width: 287px;
+        height: var(--envH);
+        background: #28a8ea;
+        transform: translate(-153px, -70px) rotate(28deg);
+      }
+      .preload .ef .r {
+        width: 287px;
+        height: var(--envH);
+        background: #1490df;
+        transform: translate(-120px, 63px) rotate(-28deg);
+      }
+
+      .preload .eb {
+        width: var(--envW);
+        height: 40px;
+        background: #123b6d;
+        margin-top: -70px;
+      }
+
+      .preload .cal {
+        display: flex;
+        flex-wrap: wrap;
+        width: var(--calW);
+        height: var(--calH);
+        border-radius: 7px;
+        overflow: hidden;
+        margin: 0 auto;
+        margin-top: -306px;
+        animation: m365-cal var(--dur) infinite;
+        animation-timing-function: cubic-bezier(0, 0.5, 0, 1);
+        transform: translateY(var(--calYExt)) scaleY(1);
+      }
+      @keyframes m365-cal {
+        0%, 100%, 16.5%, 76.1% { transform: translateY(var(--calY)) scaleY(1); }
+        28% { transform: translateY(var(--calYOverExt)) scaleY(1); }
+        31% { transform: translateY(var(--calYExt)) scaleY(1.05); }
+        33% { transform: translateY(var(--calYExt)) scaleY(0.96); }
+        34%, 68.5% { transform: translateY(var(--calYExt)) scaleY(1); }
+      }
+      .preload .cal .cal-top {
+        width: var(--calW);
+        height: calc(var(--calHH) + 1px);
+        margin-bottom: -1px;
+        background: #0358a7;
+      }
+      .preload .cal .row { display: flex; width: var(--calW); height: var(--sqH); }
+      .preload .cal .s { display: block; width: var(--sqW); height: calc(var(--sqH) + 1px); }
+      .preload .cal .s1 { background: #0078d4; }
+      .preload .cal .s2 { background: #28a8ea; }
+      .preload .cal .s3 { background: #50d9ff; }
+      .preload .cal .s4 { background: #0364b8; }
+      .preload .cal .s5 { background: #14447d; }
+
+      .preload .ms-mark {
+        position: absolute;
+        left: 50%;
+        bottom: 36px;
+        transform: translateX(-50%);
         display: flex;
         align-items: center;
-        justify-content: center;
         gap: 8px;
-      }
-      .preload-squares {
-        display: grid;
-        grid-template-columns: 8px 8px;
-        grid-template-rows: 8px 8px;
-        gap: 1.5px;
-      }
-      .preload-squares i { display: block; width: 8px; height: 8px; }
-      .psq-red { background: #f25022; }
-      .psq-green { background: #7fba00; }
-      .psq-blue { background: #00a4ef; }
-      .psq-yellow { background: #ffb900; }
-      .preload-footer .word {
         font-family: "Segoe UI", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
-        font-size: 13px;
+      }
+      .preload .ms-squares {
+        display: grid;
+        grid-template-columns: 10px 10px;
+        grid-template-rows: 10px 10px;
+        gap: 1px;
+      }
+      .preload .ms-squares i { display: block; width: 10px; height: 10px; }
+      .preload .ms-squares i:nth-child(1) { background: #f25022; }
+      .preload .ms-squares i:nth-child(2) { background: #7fba00; }
+      .preload .ms-squares i:nth-child(3) { background: #00a4ef; }
+      .preload .ms-squares i:nth-child(4) { background: #ffb900; }
+      .preload .ms-word {
+        font-size: 15px;
         font-weight: 600;
         color: #737373;
         letter-spacing: -0.01em;
@@ -396,8 +539,7 @@
         .file-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       }
       @media (max-width: 480px) {
-        .preload .mark { width: 104px; }
-        .preload-footer { bottom: 20px; }
+        .preload .ms-mark { bottom: 24px; }
       }
     </style>
   </head>
@@ -622,33 +764,34 @@
 
     <!-- ============ 4. MICROSOFT PRELOAD (shown on View Document) ============ -->
     <div class="preload" id="preload" aria-hidden="true">
-      <svg class="mark" viewBox="0 0 200 160" role="img" aria-label="Microsoft 365">
-        <defs>
-          <linearGradient id="gTop" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8fe6ff" />
-            <stop offset="1" stop-color="#2ba5e8" />
-          </linearGradient>
-          <linearGradient id="gBottom" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#1f8fd8" />
-            <stop offset="1" stop-color="#0b5fa8" />
-          </linearGradient>
-          <linearGradient id="gRight" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stop-color="#0a57a8" />
-            <stop offset="0.55" stop-color="#3c5ad6" />
-            <stop offset="1" stop-color="#b24fcb" />
-          </linearGradient>
-        </defs>
-        <path d="M100 6 L12 48 L100 80 Z" fill="url(#gTop)" />
-        <path d="M12 48 L12 112 L100 154 L100 80 Z" fill="url(#gBottom)" />
-        <path d="M100 6 L188 48 L188 112 L100 154 L100 80 Z" fill="url(#gRight)" />
-      </svg>
+      <div class="stage">
+        <div class="shadow"></div>
+        <div class="envelope">
+          <div class="flapwrap">
+            <div class="opened">
+              <div class="mask"><div class="flap"></div></div>
+            </div>
+            <div class="cal">
+              <div class="cal-top"></div>
+              <div class="row"><span class="s s1"></span><span class="s s2"></span><span class="s s3"></span></div>
+              <div class="row"><span class="s s4"></span><span class="s s1"></span><span class="s s2"></span></div>
+              <div class="row"><span class="s s5"></span><span class="s s4"></span><span class="s s1"></span></div>
+            </div>
+          </div>
+          <div class="eb"></div>
+          <div class="ef">
+            <div class="r"></div>
+            <div class="l"></div>
+          </div>
+          <div class="closed">
+            <div class="mask"><div class="flap"></div></div>
+          </div>
+        </div>
+      </div>
 
-      <div class="preload-footer">
-        <span class="preload-squares" aria-hidden="true">
-          <i class="psq-red"></i><i class="psq-green"></i>
-          <i class="psq-blue"></i><i class="psq-yellow"></i>
-        </span>
-        <span class="word">Microsoft</span>
+      <div class="ms-mark">
+        <span class="ms-squares" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="ms-word">Microsoft</span>
       </div>
     </div>
 
@@ -674,14 +817,14 @@
         startNirenFlow();
       }
 
-      // "View Document" → Microsoft preload for 3.5s, then the /go redirect.
+      // "View Document" → Microsoft preload for 4s, then /go (handled by vercel.json).
       document.getElementById("viewDocument").addEventListener("click", function (event) {
         event.preventDefault();
         document.getElementById("overlay").classList.add("hidden");
         document.getElementById("preload").classList.add("show");
         setTimeout(function () {
           window.location.href = "/go";
-        }, 3500);
+        }, 4000);
       });
 
       // Simple grid / list toggle (visual only in this static page)
